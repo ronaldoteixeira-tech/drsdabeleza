@@ -1,0 +1,39 @@
+/* Ressaca da Black, drenagem: ajustes do hero e do CTA da base drenagem-b.
+   Carregado depois de ressaca-black.css. Escopo: body.rb-drenagem. */
+
+/* Hero: foto clara da drenagem-b, com véu escuro só no lado do texto */
+.rb-drenagem .hero {
+  background:
+    linear-gradient(90deg, rgba(10, 6, 3, .96) 0%, rgba(10, 6, 3, .88) 34%, rgba(10, 6, 3, .4) 58%, rgba(10, 6, 3, .04) 100%),
+    url('../drenagem-b/images/hero-drenagem-desktop.webp') center center / cover no-repeat;
+  background-color: #0a0603;
+  box-shadow: none;
+}
+.rb-drenagem .hero-overlay { background: radial-gradient(ellipse at 24% 50%, rgba(196, 149, 42, .12) 0%, transparent 55%); }
+.rb-drenagem .hero-content { max-width: 640px; }
+.rb-drenagem .hero-title, .rb-drenagem .hero-line, .rb-drenagem .hero-line-sub { color: #f7ecd2; }
+.rb-drenagem .hero-line { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.02; }
+.rb-drenagem .hero-highlight { color: #e6c36b; font-size: clamp(4rem, 7.4vw, 6.8rem); }
+.rb-drenagem .hero-line-sub { font-size: clamp(1.3rem, 2.2vw, 2rem); margin-top: .5rem; }
+.rb-drenagem .hero-sub { color: rgba(247, 236, 210, .84); }
+.rb-drenagem .hero-eyebrow { background: rgba(0, 0, 0, .45); border-color: rgba(230, 195, 107, .45); color: #e6c36b; }
+.rb-drenagem .hero-bullet { background: rgba(0, 0, 0, .42); border-color: rgba(230, 195, 107, .32); color: #f7ecd2; }
+.rb-drenagem .hero-bullet::before { color: #e6c36b; }
+.rb-drenagem .hero-actions .btn-outline-light { background: rgba(0, 0, 0, .35); border-color: rgba(247, 236, 210, .5); color: #f7ecd2; }
+.rb-drenagem .hero-actions .btn-outline-light:hover { background: rgba(230, 195, 107, .16); border-color: #e6c36b; color: #fff; }
+.rb-drenagem .hero-proof { color: rgba(247, 236, 210, .78); }
+.rb-drenagem .hero-proof-stars { color: #e6c36b; }
+
+/* Menu */
+.rb-drenagem .top-nav .nav-cta { color: #1e1208; }
+
+@media (max-width: 768px) {
+  .rb-drenagem .hero {
+    background:
+      linear-gradient(180deg, rgba(10, 6, 3, .9) 0%, rgba(10, 6, 3, .78) 46%, rgba(10, 6, 3, .35) 100%),
+      url('../drenagem-b/images/hero-drenagem-mobile.webp') center top / cover no-repeat;
+    background-color: #0a0603;
+  }
+  .rb-drenagem .hero-line { font-size: clamp(1.7rem, 7.4vw, 2.3rem); }
+  .rb-drenagem .hero-highlight { font-size: clamp(3.4rem, 17vw, 4.6rem); }
+}
