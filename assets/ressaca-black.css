@@ -1,95 +1,547 @@
-/* Tema "Ressaca da Black" | camada sobre lp-campaign.css.
-   Uso: <body class="ressaca"> + <link> depois de lp-campaign.css.
-   Paleta: preto espresso + dourado do brandbook (--gold #C4952A). */
+/* =====================================================================
+   Ressaca da Black (dez/2026): camada sobre as LPs originais.
+   Uso: copiar a LP original, <body class="ressaca rb-PAGINA"> e carregar
+   este arquivo DEPOIS do <style> da página. Sobrescreve as variáveis da
+   página (fundo espresso, texto creme, dourado de ação) e estiliza os
+   blocos novos: faixa de urgência, selo, preço, cronômetro, oferta,
+   FAQ da oferta e botão fixo no mobile.
+   Paleta do brandbook: gold #C4952A, gold-light #D4AA45, gold-dark #8B6520,
+   sand #E8D5B0, cream #FAF6EF, espresso #1E1208.
+   ===================================================================== */
 
 body.ressaca {
-  --cream-light: #0e0905;
-  --cream: #16100a;
-  --brown-dark: #f7ecd2;   /* texto principal claro */
-  --brown: #e6d5b0;
-  --bronze: #c8b48c;       /* texto secundário */
-  --sand: rgba(212,170,69,.28);
-  --shadow-sm: 0 10px 28px rgba(0,0,0,.45);
-  --shadow-md: 0 18px 50px rgba(0,0,0,.55);
-  background: #0e0905;
-  color: #f7ecd2;
+  /* superfícies */
+  --rb-bg: #0d0805;
+  --rb-bg-2: #150e08;
+  --rb-card: #1d140c;
+  --rb-card-2: #241910;
+  --rb-line: rgba(212, 170, 69, 0.24);
+  --rb-line-strong: rgba(230, 195, 107, 0.55);
+  --rb-gold: #e6c36b;
+  --rb-gold-2: #d4aa45;
+  --rb-text: #f6ead2;
+  --rb-muted: #d2bf98;
+
+  /* variáveis da página original, invertidas para o tema escuro */
+  --cream: var(--rb-bg-2);
+  --cream-light: var(--rb-bg);
+  --brown-dark: var(--rb-text);
+  --brown: #ead9b6;
+  --bronze: var(--rb-muted);
+  --gold-dark: var(--rb-gold);
+  --beige: #cdb48a;
+  --sand-dark: #cdb48a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  background: var(--rb-bg);
+  color: var(--rb-text);
+  overflow-x: clip;
 }
-body.ressaca::before { background-image: radial-gradient(rgba(212,170,69,.16) .65px, transparent .65px); opacity: .35; }
+html:has(body.ressaca) { overflow-x: clip; background: #0d0805; }
 
-/* superfícies */
-.ressaca .top-nav { background: rgba(10,6,3,.92); border-bottom-color: rgba(212,170,69,.28); }
-.ressaca .nav-links a { color: #e6d5b0; }
-.ressaca .section-dark, .ressaca .campaign-hero, .ressaca .quote-card { background: #050302; color: #fff; }
-.ressaca .section-cream { background: #16100a; }
-.ressaca .step, .ressaca .combo-card, .ressaca .offer-card, .ressaca .location-wrap,
-.ressaca .location-card, .ressaca .faq-item, .ressaca .service-card { background: #1b130c; border-color: rgba(212,170,69,.28); }
-.ressaca .combo-icon { background: #0e0905; }
-.ressaca .section-title, .ressaca .step h3, .ressaca .faq-question { color: #f7ecd2; }
-.ressaca .section-title em { color: #e6c36b; }
-.ressaca .eyebrow, .ressaca .kicker { color: #e6c36b; }
-.ressaca .faq-answer { color: #c8b48c; }
-.ressaca .btn-outline { border-color: rgba(230,195,107,.55); color: #e6c36b; }
-.ressaca .offer-banner { background: linear-gradient(120deg, #050302, #2a1c0b); border: 1px solid rgba(212,170,69,.35); }
-.ressaca .hero-float { background: rgba(14,9,5,.88); border-color: rgba(212,170,69,.4); color: #f7ecd2; }
-.ressaca .hero-float span { color: #c8b48c; }
-.ressaca .site-footer { background: #050302; }
-.ressaca .mobile-sticky { background: linear-gradient(135deg, #d4aa45, #8b6520); color: #1e1208; }
-.ressaca .btn-primary { background: linear-gradient(135deg, #e6c36b, #c4952a 55%, #8b6520); color: #1e1208; box-shadow: 0 10px 28px rgba(196,149,42,.35); }
-
-/* selo + cronômetro */
-.rb-stamp {
-  align-items: center; background: #e6c36b; border-radius: 4px; color: #1e1208;
-  display: inline-flex; font-family: var(--display); font-size: 1.15rem; gap: 10px;
-  letter-spacing: .14em; margin-bottom: 20px; padding: 6px 14px; text-transform: uppercase;
+/* ---------- seções ---------- */
+.ressaca .section { background-color: var(--rb-bg); }
+.ressaca .section:nth-of-type(even) { background-color: var(--rb-bg-2); }
+.ressaca .section.section-texture {
+  background-color: var(--rb-bg-2) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(212, 170, 69, 0.10) 1px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 0%, rgba(196, 149, 42, 0.08), transparent 60%) !important;
+  background-size: 22px 22px, auto !important;
 }
-.rb-stamp::before { content: "✦"; }
-.rb-title { font-family: var(--serif); font-size: clamp(2.7rem, 5.4vw, 5rem); font-weight: 600; letter-spacing: -.04em; line-height: .92; }
-.rb-title .script { color: #e6c36b; display: block; font-family: var(--script); font-size: .74em; margin-top: 6px; }
+.ressaca .section-title { color: var(--rb-text); }
+.ressaca .section-desc { color: var(--rb-muted); }
+.ressaca .section-tag { color: var(--rb-gold); }
+.ressaca strong { color: inherit; }
+.ressaca .section-desc strong, .ressaca .clinic-text strong, .ressaca p strong { color: #fff3dc; }
+.ressaca .section-dark { background: linear-gradient(145deg, #120b06 0%, #22150b 55%, #2e1c0d 100%); }
+.ressaca .site-footer { background: #070403; border-top: 1px solid var(--rb-line); }
+.ressaca .footer-text, .ressaca .footer-list li { color: rgba(246, 234, 210, 0.62); }
+.ressaca .footer-sub { color: var(--rb-muted); }
+.ressaca .hero-small { background: linear-gradient(160deg, #0a0604 0%, #1e1208 60%, #2b1a0c 100%); border-top: 1px solid var(--rb-line); border-bottom: 1px solid var(--rb-line); }
 
-/* bloco de preço (hero) */
-.rb-price {
-  background: linear-gradient(160deg, rgba(230,195,107,.14), rgba(230,195,107,.04));
-  border: 1px solid rgba(230,195,107,.55); border-radius: var(--radius-lg);
-  display: inline-block; margin-top: 28px; padding: 20px 28px 18px;
+/* ---------- cartões (todas as páginas) ---------- */
+.ressaca :is(.card, .flash-card, .diff-item, .dor-list li, .benefit-item, .testimonial-card, .plano-card,
+  .location-card, .location-list li, .sobre-card, .sobre-stat, .glass-surface, .id-card, .results-box,
+  .dif-step, .solucao-card, .desejo-card, .tech-card, .dif-card-light, .faq-item, .stat-card, .clinic-point,
+  .video-points li, .id-list li, .results-box li) {
+  background: var(--rb-card) !important;
+  border-color: var(--rb-line) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35) !important;
+  color: var(--rb-text);
 }
-.rb-price small { color: #e6d5b0; display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
-.rb-price .rb-big { align-items: baseline; color: #fff; display: flex; flex-wrap: wrap; gap: 10px; line-height: 1; margin: 6px 0; }
-.rb-price .rb-x { color: #e6c36b; font-family: var(--display); font-size: 2.6rem; }
-.rb-price .rb-val { font-family: var(--display); font-size: clamp(3.6rem, 7vw, 5.6rem); letter-spacing: .01em; }
-.rb-price .rb-val i { font-size: .45em; font-style: normal; margin-right: 4px; }
-.rb-price .rb-note { color: #c8b48c; font-size: .74rem; }
-.rb-gift { background: #e6c36b; border-radius: 6px; color: #1e1208; display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; margin-top: 10px; padding: 5px 12px; text-transform: uppercase; }
+.ressaca :is(.id-list li, .results-box li, .video-points li, .clinic-point) { background: transparent !important; box-shadow: none !important; }
+.ressaca .testimonial-card:first-child { background: var(--rb-card-2) !important; }
+.ressaca :is(.testimonial-text, .testimonial-name, .location-name, .clinic-title, .sobre-card h3, .solucao-nome, .dif-step h4, .desejo-card h4, .tech-card h3, .dif-card-light h4, .id-card h3, .results-box h3, .faq-question) { color: var(--rb-text) !important; }
+.ressaca :is(.testimonial-service, .plano-indicado, .location-address, .clinic-text, .sobre-card p, .solucao-desc, .solucao-indicado, .dif-step p, .desejo-card p, .tech-card p, .dif-card-light p, .faq-answer, .video-caption, .dif-lead, .video-lead) { color: var(--rb-muted) !important; }
+.ressaca .glass-surface { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ressaca .video-player { background: #000 !important; border-color: var(--rb-line) !important; }
+.ressaca .clinic-photo { background: var(--rb-card); box-shadow: 0 22px 58px rgba(0, 0, 0, 0.45); }
+.ressaca .location-map { border-color: var(--rb-line); box-shadow: 0 22px 58px rgba(0, 0, 0, 0.45); }
+.ressaca .location-map iframe { filter: grayscale(0.25) contrast(1.02); }
+.ressaca .sobre-badge { background: rgba(13, 8, 5, 0.88) !important; color: var(--rb-text) !important; border: 1px solid var(--rb-line); }
+.ressaca .sobre-badge small { color: var(--rb-muted) !important; }
+.ressaca .sobre-callout, .ressaca .dor-note, .ressaca .location-note { background: rgba(212, 170, 69, 0.08) !important; color: var(--rb-text) !important; }
+.ressaca .prova-header { background: #070403; border-color: var(--rb-line-strong); }
+.ressaca .input-field { background: #120c07 !important; color: var(--rb-text); border-color: rgba(212, 170, 69, 0.3); }
+.ressaca .input-field::placeholder { color: rgba(246, 234, 210, 0.42); }
+.ressaca .form-main { background: var(--rb-card) !important; }
+.ressaca .form-divider span { background: var(--rb-card) !important; }
+.ressaca .form-divider hr { border-top-color: var(--rb-line); }
+.ressaca .marquee { background: #070403; border-top: 1px solid var(--rb-line); border-bottom: 1px solid var(--rb-line); }
+.ressaca .marquee-item { color: var(--rb-gold); }
+.ressaca .section-divider span { color: var(--rb-gold); }
 
-.rb-timer { align-items: center; color: #e6d5b0; display: flex; flex-wrap: wrap; font-size: .74rem; gap: 10px; margin-top: 18px; }
-.rb-timer b { color: #fff; }
-.rb-clock { display: inline-flex; gap: 6px; }
-.rb-clock span { background: #000; border: 1px solid rgba(230,195,107,.5); border-radius: 6px; color: #e6c36b; font-family: var(--display); font-size: 1.5rem; line-height: 1; min-width: 48px; padding: 6px 8px; text-align: center; }
-.rb-clock em { color: #c8b48c; display: block; font-family: var(--sans); font-size: .5rem; font-style: normal; letter-spacing: .12em; text-transform: uppercase; }
-
-/* faixa de aviso no topo */
-.rb-bar { background: #e6c36b; color: #1e1208; font-size: .72rem; font-weight: 600; letter-spacing: .1em; padding: 8px 14px; position: fixed; text-align: center; text-transform: uppercase; top: 0; left: 0; right: 0; z-index: 120; }
-.ressaca .top-nav { top: 31px; }
-.ressaca .campaign-hero { padding-top: 101px; }
-.ressaca html, html:has(.ressaca) { scroll-padding-top: 110px; }
-
-/* inclusos */
-.rb-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.rb-item { background: #1b130c; border: 1px solid rgba(212,170,69,.28); border-radius: var(--radius-lg); padding: 26px; }
-.rb-item strong { color: #e6c36b; display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1; }
-.rb-item h3 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; margin-top: 10px; }
-.rb-item p { color: #c8b48c; font-size: .8rem; margin-top: 8px; }
-
-.rb-final-price { color: #e6c36b; font-family: var(--display); font-size: 1.6rem; letter-spacing: .04em; margin-top: 10px; }
-
+/* drenagem: seção do protocolo tinha fundo creme em imagem */
+.ressaca #diferente {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(196, 149, 42, 0.16), transparent 55%),
+    linear-gradient(180deg, #0d0805, #150e08) !important;
+}
+.ressaca .circle-item span { background: var(--rb-card) !important; color: var(--rb-text) !important; border-color: var(--rb-line-strong) !important; box-shadow: 0 10px 28px rgba(0, 0, 0, .45) !important; }
+.ressaca .circle-item span:hover { background: var(--gold) !important; color: #1e1208 !important; }
+.ressaca .circle-center { color: var(--rb-gold); }
 @media (max-width: 860px) {
-  .rb-price { display: block; }
-  .rb-bar { font-size: .6rem; }
-  .ressaca .campaign-hero { padding-top: 96px; }
+  .ressaca #diferente .circle-item span { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--rb-text) !important; }
 }
 
-/* ajustes */
-.ressaca .hero-eyebrow { color: #e6c36b; }
-.ressaca .nav-links a.btn-primary { color: #1e1208; }
-.rb-clock div { text-align: center; }
-.rb-clock span { padding: 6px 8px 4px; }
-.rb-clock em { margin-top: 4px; }
+/* camadas claras (::before com branco) e gradientes que terminavam em --brown-dark */
+.rb-drenagem #identificacao::before { background: radial-gradient(circle at 16% 14%, rgba(196, 149, 42, 0.12), transparent 26%) !important; }
+.ressaca #contato:not(.hero-small) {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(196, 149, 42, 0.18), transparent 28%),
+    linear-gradient(135deg, #0a0604 0%, #1e1208 54%, #2b1a0c 100%) !important;
+}
+
+/* ícones circulares claros das originais */
+.ressaca :is(.dor-icon, .dif-step-icon, .id-card-icon, .results-icon, .dif-point-icon, .desejo-icon-wrap, .dif-card-light-icon, .stat-icon) {
+  background: rgba(212, 170, 69, 0.12) !important;
+  color: var(--rb-gold) !important;
+  border-color: var(--rb-line) !important;
+}
+
+/* ---------- botões ---------- */
+.ressaca .btn-primary { color: #1e1208; font-weight: 600; isolation: isolate; }
+/* brilho animado por baixo do texto, para não apagar a leitura do botão */
+.ressaca :is(.btn-primary, .btn-whatsapp)::before, .ressaca :is(.btn-primary, .btn-whatsapp)::after { z-index: -1 !important; }
+.ressaca .btn-whatsapp { isolation: isolate; }
+.ressaca .btn-primary:hover { color: #1e1208; }
+.ressaca .btn-outline-dark, .ressaca .btn-outline, .ressaca .btn-secondary {
+  background: transparent;
+  color: var(--rb-gold);
+  border: 1.5px solid var(--rb-line-strong);
+}
+.ressaca .btn-outline-dark:hover, .ressaca .btn-outline:hover, .ressaca .btn-secondary:hover {
+  background: rgba(230, 195, 107, 0.1);
+  color: #fff;
+  border-color: var(--rb-gold);
+}
+.ressaca .btn-outline { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1.6rem; border-radius: 50px; font-size: .78rem; font-weight: 500; text-decoration: none; }
+
+/* ---------- faixa de urgência + nav ---------- */
+.rb-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem 1.1rem;
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding: 7px 14px;
+  background: linear-gradient(90deg, #8b6520, #e6c36b 30%, #f3d98f 50%, #e6c36b 70%, #8b6520);
+  color: #1e1208;
+  font-family: 'Poppins', sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+}
+.rb-bar-tag { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.02rem; font-weight: 400; letter-spacing: .14em; }
+.rb-bar-sep { opacity: .55; }
+.rb-bar [data-rb-short] { background: #1e1208; color: #f3d98f; padding: 2px 9px; border-radius: 4px; letter-spacing: .06em; white-space: nowrap; }
+.ressaca .top-nav { top: 46px; background: rgba(8, 5, 3, 0.94); border-color: var(--rb-line); }
+.ressaca .top-nav.nav-hidden { transform: translateX(-50%) translateY(-220%); }
+.ressaca .top-nav { box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+.ressaca .top-nav-brand { color: var(--rb-gold); }
+.ressaca .top-nav a:not(.rb-nav-cta) { color: rgba(246, 234, 210, .78); }
+.ressaca .top-nav a:not(.rb-nav-cta):hover { color: var(--rb-gold); background: rgba(212, 170, 69, .12); }
+.ressaca section[id], .ressaca header[id] { scroll-margin-top: 110px; }
+.rb-nav-cta {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #f0d48a, #c4952a 60%, #9a6f1c) !important;
+  color: #1e1208 !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  padding: .42rem .95rem !important;
+}
+
+/* ---------- hero: selo, preço e cronômetro ---------- */
+.ressaca .hero { padding-top: 8.5rem; }
+.rb-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 1rem;
+  padding: .38rem .9rem .3rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f3d98f, #c4952a);
+  color: #1e1208;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .16em;
+  line-height: 1;
+  box-shadow: 0 10px 30px rgba(196, 149, 42, .28);
+}
+.rb-stamp::before { content: '✦'; font-size: .8em; }
+.ressaca .hero-content > .rb-stamp, .ressaca .hero-small-content > .rb-stamp { display: flex; width: fit-content; }
+.ressaca .hero-small-content > .rb-stamp { margin: 0 auto 1rem; }
+
+/* crio, lavieen e laser: hero com foto clara. Véu espresso à esquerda (desktop) e embaixo (mobile) */
+.rb-crio .hero-overlay, .rb-lavieen .hero-overlay {
+  background: linear-gradient(90deg, rgba(10, 6, 3, .96) 0%, rgba(10, 6, 3, .88) 30%, rgba(10, 6, 3, .5) 50%, rgba(10, 6, 3, .1) 68%, transparent 80%) !important;
+}
+.ressaca .hero-highlight { color: var(--rb-gold-2); }
+.rb-crio .hero-highlight { color: var(--rb-gold); }
+.rb-crio .hero-title, .rb-lavieen .hero-title, .rb-laser .hero-title { color: #fff; }
+.rb-crio .hero-sub, .rb-lavieen .hero-sub, .rb-laser .hero-sub { color: #ecdcb8; }
+.rb-crio .hero-sub strong, .rb-lavieen .hero-sub strong, .rb-laser .hero-sub strong { color: #fff; }
+.ressaca .hero-eyebrow { color: var(--rb-gold); }
+@media (max-width: 768px) {
+  .rb-crio .hero-overlay {
+    background: linear-gradient(to top, rgba(10, 6, 3, .99) 0%, rgba(10, 6, 3, .95) 52%, rgba(10, 6, 3, .6) 66%, rgba(10, 6, 3, 0) 80%) !important;
+  }
+  .rb-crio .hero-content > .rb-stamp, .rb-lavieen .hero-content > .rb-stamp, .rb-laser .hero-content > .rb-stamp { margin-left: auto; margin-right: auto; }
+  .rb-crio .hero-title { font-size: 2rem; }
+}
+
+/* lavieen: a foto original do hero (rosto dividido) funciona como antes e depois, então
+   o hero usa o vídeo da clínica com a capa original (player à direita no desktop) sobre
+   a textura dourada da própria LP */
+.rb-lavieen .hero {
+  background:
+    radial-gradient(ellipse at 78% 45%, rgba(196, 149, 42, .22), transparent 42%),
+    linear-gradient(90deg, rgba(10, 6, 3, .97) 0%, rgba(10, 6, 3, .9) 50%, rgba(10, 6, 3, .8) 100%),
+    url('../lavieen/imagens/bg-sec3.png') center / cover no-repeat !important;
+}
+.rb-lavieen .hero-overlay { background: none !important; }
+.rb-lavieen .hero-content { width: min(660px, 100%); }
+.rb-lavieen .hero-highlight { font-size: clamp(3.4rem, 6.6vw, 6.2rem); color: var(--rb-gold); }
+.rb-lavieen .hero-preline { color: #fff !important; }
+.rb-lavieen .hero-sub { color: #ecdcb8 !important; }
+.rb-hero-media {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: max(32px, calc((100vw - 1180px) / 2));
+  width: clamp(250px, 22vw, 320px);
+  transform: translateY(-42%);
+}
+.rb-hero-media::before { content: ''; position: absolute; inset: 8% -18% -6%; background: radial-gradient(circle, rgba(196, 149, 42, .32), transparent 66%); filter: blur(18px); z-index: -1; }
+.rb-hero-media .video-player { position: relative; overflow: hidden; cursor: pointer; width: 100%; aspect-ratio: 9 / 16; max-height: none; border-radius: 24px; border: 1px solid var(--rb-line-strong); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.rb-hero-media .video-player video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+@media (max-width: 1100px) {
+  .rb-hero-media { display: none; }
+}
+@media (max-width: 1024px) {
+  .rb-lavieen .hero {
+    background:
+      radial-gradient(ellipse at 50% 12%, rgba(196, 149, 42, .3), transparent 50%),
+      linear-gradient(to top, #0a0603 0%, rgba(10, 6, 3, .94) 55%, rgba(10, 6, 3, .72) 100%),
+      url('../lavieen/imagens/bg-sec3.png') center top / cover no-repeat,
+      #0a0603 !important;
+  }
+  .rb-lavieen .hero-content { width: 100%; }
+  /* sem a foto do rosto não há o que mostrar acima do texto: o hero acompanha o conteúdo */
+  .rb-lavieen .hero { min-height: auto !important; padding-top: 8.5rem !important; }
+}
+@media (max-width: 768px) {
+  .rb-lavieen .hero-highlight { font-size: clamp(2.9rem, 13vw, 3.6rem); }
+  .rb-lavieen .hero-preline { font-size: 1.2rem !important; }
+}
+
+/* lavieen: seções com fundo de imagem clara (parallax) ficam escuras com a arte em transparência */
+.rb-lavieen .bg-parallax::before { background: rgba(10, 6, 3, .9) !important; }
+
+/* laser: mesma foto do hero original, com véu espresso à esquerda (desktop) e embaixo (mobile) */
+.rb-laser .hero {
+  background:
+    linear-gradient(90deg, rgba(10, 6, 3, .96) 0%, rgba(10, 6, 3, .86) 34%, rgba(10, 6, 3, .45) 56%, rgba(10, 6, 3, .08) 76%, transparent 100%),
+    url('../laser/image/image.png') center center / cover no-repeat,
+    #0a0603;
+}
+.rb-laser .hero::before { background: none; }
+.rb-laser .hero-overlay { background: linear-gradient(to top, rgba(10, 6, 3, .5) 0%, transparent 40%); }
+.rb-laser .hero-content { width: min(680px, 100%); }
+.rb-laser .hero-preline, .rb-laser .hero-postline { color: #fff; }
+.rb-laser .hero-postline strong { color: var(--rb-gold); }
+.rb-laser .hero-highlight { color: var(--rb-gold); font-size: clamp(3rem, 6.4vw, 5.6rem); }
+@media (max-width: 768px) {
+  .rb-laser .hero {
+    background:
+      linear-gradient(to top, #0a0603 0%, rgba(10, 6, 3, .97) 50%, rgba(10, 6, 3, .62) 64%, rgba(10, 6, 3, .05) 82%),
+      url('../laser/image/hero%20mobile%20lasere.png') center top / cover no-repeat,
+      #0a0603;
+  }
+  .rb-laser .hero-highlight { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+  .rb-laser .hero-eyebrow { background: rgba(10, 6, 3, .72); border-color: rgba(230, 195, 107, .4); }
+  .rb-laser .hero-sub { color: #ecdcb8; }
+}
+/* laser: fundo pontilhado da seção de diferenciais no tom escuro */
+.rb-laser .diferenciais-section {
+  background-color: var(--rb-bg-2);
+  background-image: radial-gradient(circle at 1px 1px, rgba(212, 170, 69, .12) 1px, transparent 1.35px);
+}
+/* laser: a faixa do equipamento continua clara e quente como na original (foto com brilho creme),
+   então as variáveis voltam para os tons escuros de texto só dentro dela */
+.rb-laser .tech-banner {
+  --brown-dark: #3D2B1A;
+  --gold-dark: #7a5617;
+  --espresso: #1E1208;
+}
+.rb-laser .tech-banner-tags span { color: #3D2B1A; background: rgba(255, 255, 255, .6); }
+.rb-laser .one-quote, .rb-laser .rb-one-quote { max-width: 620px; margin: 0 auto; }
+
+/* drenagem: hero com vídeo, título um pouco menor para caber preço e cronômetro */
+.rb-drenagem .hero-highlight { font-size: clamp(4rem, 8vw, 7.2rem); }
+.rb-drenagem .hero-sub { margin-top: 1rem; }
+.rb-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .9rem;
+  margin: 1.4rem 0 1.5rem;
+}
+.rb-price {
+  position: relative;
+  padding: 1rem 1.4rem .95rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(20, 12, 6, .88), rgba(30, 18, 8, .78));
+  border: 1px solid var(--rb-line-strong);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(243, 217, 143, .18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-align: left;
+}
+.rb-price-label {
+  display: block;
+  color: #ecdcb8;
+  font-family: 'Poppins', sans-serif;
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.rb-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .55rem; margin: .25rem 0 .15rem; line-height: .9; }
+.rb-from { color: #ecdcb8; font-family: 'Poppins', sans-serif; font-size: .78rem; font-weight: 500; align-self: center; }
+.rb-x { color: var(--rb-gold); font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2.3rem; letter-spacing: .02em; }
+.rb-val { color: #fff; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(3.4rem, 6vw, 4.9rem); letter-spacing: .01em; white-space: nowrap; }
+.rb-val small { font-size: .42em; margin-right: .12em; color: var(--rb-gold); }
+.rb-val sup { font-size: .42em; vertical-align: .95em; margin-left: .04em; }
+.rb-price-note { display: block; color: #d9c7a1; font-family: 'Poppins', sans-serif; font-size: .72rem; line-height: 1.5; }
+.rb-gift {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .32rem .7rem;
+  border-radius: 6px;
+  background: rgba(230, 195, 107, .16);
+  border: 1px dashed rgba(230, 195, 107, .6);
+  color: #f3d98f;
+  font-family: 'Poppins', sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.rb-timer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  padding: .9rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(8, 5, 3, .72);
+  border: 1px solid var(--rb-line);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.rb-timer-label { color: #ecdcb8; font-family: 'Poppins', sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.rb-clock { display: flex; gap: .4rem; }
+.rb-clock > div { display: flex; flex-direction: column; align-items: center; min-width: 50px; }
+.rb-clock b {
+  display: block;
+  width: 100%;
+  padding: .35rem .3rem .2rem;
+  border-radius: 8px;
+  background: #000;
+  border: 1px solid rgba(230, 195, 107, .5);
+  color: var(--rb-gold);
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+.rb-clock i { margin-top: .3rem; color: #cbb894; font-family: 'Poppins', sans-serif; font-size: .54rem; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+.rb-ended-msg { margin: 0; max-width: 260px; color: #f3d98f; font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 600; line-height: 1.5; }
+.rb-hero-note { margin-top: .85rem; color: rgba(246, 234, 210, .72); font-size: .7rem; letter-spacing: .02em; }
+
+/* ---------- seção da oferta ---------- */
+.rb-offer-sec {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(196, 149, 42, .16), transparent 45%),
+    radial-gradient(ellipse at 95% 100%, rgba(196, 149, 42, .12), transparent 45%),
+    linear-gradient(180deg, #0a0604, #160e07) !important;
+  border-top: 1px solid var(--rb-line);
+  border-bottom: 1px solid var(--rb-line);
+}
+.rb-offer-sec .section-header { text-align: center; }
+.rb-offer-sec .section-desc { max-width: 640px; margin: .6rem auto 0; }
+.rb-offer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.rb-incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.rb-incl-item {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.35rem;
+  border-radius: 20px;
+  background: var(--rb-card);
+  border: 1px solid var(--rb-line);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+}
+.rb-incl-item strong {
+  display: block;
+  color: var(--rb-gold);
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: .9;
+}
+.rb-incl-item h3 { margin-top: .55rem; color: var(--rb-text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.rb-incl-item p { margin-top: .4rem; color: var(--rb-muted); font-size: .8rem; line-height: 1.65; }
+.rb-incl-media { grid-column: 1 / -1; position: relative; min-height: 220px; border-radius: 20px; overflow: hidden; border: 1px solid var(--rb-line); }
+.rb-incl-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rb-incl-media span { position: absolute; left: 1rem; bottom: 1rem; padding: .4rem .8rem; border-radius: 50px; background: rgba(8, 5, 3, .85); color: var(--rb-text); font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.rb-offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.9rem 1.7rem 1.6rem;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #2a1b0d 0%, #140c06 60%, #0b0704 100%);
+  border: 1px solid var(--rb-line-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(243, 217, 143, .2);
+}
+.rb-offer-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 1.5rem; right: 1.5rem;
+  height: 4px;
+  border-radius: 0 0 50px 50px;
+  background: linear-gradient(90deg, #8b6520, #f3d98f, #8b6520);
+}
+.rb-offer-card .rb-stamp { align-self: flex-start; margin: 0; }
+.rb-offer-name { color: #fff; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+.rb-offer-card .rb-price { background: rgba(0, 0, 0, .35); backdrop-filter: none; box-shadow: none; }
+.rb-offer-card .rb-timer { background: rgba(0, 0, 0, .35); }
+.rb-offer-card .btn { width: 100%; justify-content: center; }
+.rb-fine { color: rgba(246, 234, 210, .62); font-size: .66rem; line-height: 1.6; text-align: center; }
+.rb-faq { max-width: 760px; margin: 2.6rem auto 0; display: grid; gap: .65rem; }
+.rb-faq-title { text-align: center; color: var(--rb-text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; font-weight: 600; margin-bottom: .4rem; }
+.rb-faq details { border-radius: 14px; background: var(--rb-card); border: 1px solid var(--rb-line); }
+.rb-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  color: var(--rb-text);
+  font-size: .86rem;
+  font-weight: 500;
+}
+.rb-faq summary::-webkit-details-marker { display: none; }
+.rb-faq summary::after { content: '+'; color: var(--rb-gold); font-size: 1.3rem; line-height: 1; transition: transform .25s ease; }
+.rb-faq details[open] summary::after { transform: rotate(45deg); }
+.rb-faq details p { padding: 0 1.2rem 1.1rem; color: var(--rb-muted); font-size: .82rem; line-height: 1.7; }
+
+/* faixa de preço no meio da página */
+.rb-band-price { margin: 1.2rem auto 0; color: var(--rb-gold); font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: .03em; line-height: 1; }
+.rb-band-price small { font-size: .5em; color: #ecdcb8; letter-spacing: .08em; }
+.rb-band-actions { margin-top: 1.4rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.rb-disclaimer { margin-top: 1.2rem; text-align: center; color: rgba(246, 234, 210, .6); font-size: .68rem; }
+
+/* ---------- botão fixo no mobile ---------- */
+.rb-sticky { display: none; }
+@media (max-width: 768px) {
+  .rb-sticky {
+    position: fixed;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 140;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 54px;
+    padding: .7rem 1rem;
+    border-radius: 14px;
+    border-top: 2px solid #f3d98f;
+    background: linear-gradient(90deg, #c4952a 0%, #e6c36b 50%, #9a6f1c 100%);
+    color: #1e1208;
+    font-family: 'Poppins', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .55);
+  }
+  .rb-sticky em { font-style: normal; font-weight: 500; opacity: .85; }
+  .ressaca .site-footer { padding-bottom: 6rem !important; }
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1024px) {
+  .rb-offer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .rb-bar { gap: .2rem .7rem; font-size: .6rem; padding: 6px 10px; min-height: 34px; }
+  .rb-bar-tag { font-size: .9rem; }
+  .rb-bar-hide-sm { display: none; }
+  .ressaca .top-nav { top: 42px; }
+  .ressaca .hero { padding-top: 7rem !important; }
+  .rb-stamp { font-size: 1rem; margin-bottom: .75rem; }
+  .rb-offer { justify-content: center; gap: .6rem; margin: 1rem 0 1.1rem; }
+  .rb-price { width: 100%; text-align: center; padding: .85rem 1rem .8rem; }
+  .rb-price-row { justify-content: center; }
+  .rb-x { font-size: 1.9rem; }
+  .rb-val { font-size: 3.6rem; }
+  .rb-timer { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; padding: .6rem .8rem; }
+  .rb-timer-label { font-size: .56rem; letter-spacing: .1em; max-width: 72px; line-height: 1.35; text-align: left; }
+  .rb-clock { gap: .3rem; }
+  .rb-clock > div { min-width: 44px; }
+  .rb-clock b { font-size: 1.45rem; }
+  .rb-clock i { font-size: .5rem; }
+  .rb-incl { grid-template-columns: 1fr; }
+  .rb-offer-card { padding: 1.6rem 1.2rem 1.3rem; }
+  .rb-offer-card .rb-timer { flex-direction: column; align-items: flex-start; }
+  .rb-offer-card .rb-timer-label { max-width: none; }
+  .ressaca .hero-bullets { display: none; }
+  .ressaca .hero-scroll { display: none; }
+}
+@media (max-width: 400px) {
+  .rb-val { font-size: 3.2rem; }
+  .rb-clock > div { min-width: 40px; }
+}
