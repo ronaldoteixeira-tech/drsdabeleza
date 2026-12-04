@@ -1,10 +1,36 @@
-/* Ressaca da Black: cronômetro e encerramento automático da oferta.
-   Fim: 08/12/2026 às 23h59 (America/Sao_Paulo, UTC-3). Depois disso os blocos
-   [data-rb-timer] e [data-rb-short] mostram a mensagem de oferta encerrada. */
+/* Ressaca da Black: cronômetro, prorrogação programada e encerramento automático da oferta.
+   Fase 1: até 08/12/2026 às 23h59 (America/Sao_Paulo, UTC-3), a página mostra "08/12" como está no HTML.
+   Fase 2: depois disso, a oferta segue até 19/12/2026 às 23h59. O script troca "08/12" por "19/12" em todo
+   o texto da página (inclusive title e meta description) e o cronômetro passa a contar até 19/12.
+   Depois de 19/12, os blocos [data-rb-timer] e [data-rb-short] mostram a mensagem de oferta encerrada. */
 (function () {
   'use strict';
 
-  var END = new Date('2026-12-08T23:59:59-03:00').getTime();
+  var END_1 = new Date('2026-12-08T23:59:59-03:00').getTime();
+  var END_2 = new Date('2026-12-19T23:59:59-03:00').getTime();
+  var END = END_1;
+  var extended = false;
+
+  /* Troca as datas do texto da página quando a fase 1 acaba. */
+  function extend() {
+    if (extended) return;
+    extended = true;
+    END = END_2;
+    var swap = function (t) { return t.replace(/08\/12\/2026/g, '19/12/2026').replace(/08\/12/g, '19/12'); };
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.indexOf('08/12') !== -1) node.nodeValue = swap(node.nodeValue);
+    }
+    document.title = swap(document.title);
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (m) {
+      var c = m.getAttribute('content');
+      if (c && c.indexOf('08/12') !== -1) m.setAttribute('content', swap(c));
+    });
+  }
+
+  if (Date.now() > END_1) extend();
+
   var ENDED_TEXT = 'Oferta encerrada, chame a equipe para ver as condições atuais.';
   var timers = document.querySelectorAll('[data-rb-timer]');
   var shorts = document.querySelectorAll('[data-rb-short]');
@@ -22,6 +48,7 @@
   }
 
   function tick() {
+    if (!extended && Date.now() > END_1) extend();
     var left = END - Date.now();
     if (left <= 0) { finish(); return; }
     var d = Math.floor(left / 864e5);
